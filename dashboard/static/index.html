@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMC Hybrid Bot V2.1 | Alpha Terminal</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/static/style.css" />
+  
+  <!-- Lightweight Charts -->
+  <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body class="theme-dark-glow">
+  <!-- Glowing Background Orbs for Premium Glassmorphism Look -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <div class="terminal-container">
+    <!-- Top Futuristic Bar -->
+    <header class="top-navbar">
+      <div class="nav-left">
+        <div class="logo-wrapper">
+          <div class="logo-pulse"></div>
+          <span class="logo-icon">⚡</span>
+          <h1 class="logo-title">SMC <span class="logo-accent">HYBRID</span> <span class="logo-version">V2.1</span></h1>
+        </div>
+        <div class="status-indicator-wrapper">
+          <div class="status-dot pulsing" id="botStatusDot"></div>
+          <span class="status-label" id="botStatusText">BOT ACTIVE</span>
+        </div>
+      </div>
+      
+      <!-- Live Horizontal Price Streamer -->
+      <div class="nav-center">
+        <div class="price-marquee" id="priceTicker">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+      
+      <div class="nav-right">
+        <div class="connection-health">
+          <span class="health-dot"></span>
+          <span class="health-text">BYBIT SECURE API</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Panel: Watchlist, Portfolio & Config -->
+      <section class="left-panel">
+        <!-- Portfolio Performance Widget -->
+        <div class="glass-card portfolio-card">
+          <div class="card-header">
+            <span class="card-title-icon">💎</span>
+            <h3>ACCOUNT VALUATION</h3>
+          </div>
+          <div class="portfolio-main">
+            <span class="portfolio-label">EQUITY BALANCE</span>
+            <div class="equity-value-container">
+              <span class="equity-value" id="balanceText">$0.00</span>
+              <span class="currency-tag">USDT</span>
+            </div>
+            <div class="portfolio-footer">
+              <div class="pnl-badge pos" id="pnlText">
+                <span class="pnl-arrow">▲</span> <span>+$0.00</span>
+              </div>
+              <span class="pnl-time">LAST 24H</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watchlist Widget -->
+        <div class="glass-card watchlist-card">
+          <div class="card-header">
+            <span class="card-title-icon">⭐</span>
+            <h3>CORE WATCHLIST</h3>
+          </div>
+          <div class="asset-list-container" id="assetList">
+            <!-- Assets populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Strategy Rules / Setup Card -->
+        <div class="glass-card rules-card">
+          <div class="card-header">
+            <span class="card-title-icon">📜</span>
+            <h3>HYBRID V2 LOGIC</h3>
+          </div>
+          <div class="rules-list">
+            <div class="rule-item">
+              <span class="rule-bullet bull"></span>
+              <span class="rule-text">HTF Filter (1H Trend Bias)</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-bullet disc"></span>
+              <span class="rule-text">Zone Validation (Premium/Discount)</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-bullet sweep"></span>
+              <span class="rule-text">2-Candle Liquidity Sweep Limit</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-bullet entry"></span>
+              <span class="rule-text">LTF CHoCH Origin 50% Limit Order</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-bullet risk"></span>
+              <span class="rule-text">1% Risk/Trade &amp; RR &ge; 1:2 Filter</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Panel: Live Chart Terminal -->
+      <section class="center-panel">
+        <div class="glass-card chart-card-container">
+          <div class="chart-top-bar">
+            <div class="active-pair-info">
+              <h2 id="displaySymbol">BTCUSDT</h2>
+              <div class="bias-indicator-glow">
+                <span class="bias-indicator-label">BIAS</span>
+                <span id="htfBias" class="bias-neutral">NEUTRAL</span>
+              </div>
+            </div>
+            
+            <div class="chart-controls">
+              <!-- Custom styled TF Button Group -->
+              <div class="tf-selector-group">
+                <button class="tf-btn" data-tf="15">15M</button>
+                <button class="tf-btn" data-tf="60">1H</button>
+                <button class="tf-btn" data-tf="240">4H</button>
+                <button class="tf-btn" data-tf="D">1D</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TradingView Lightweight Chart Nesting Area -->
+          <div class="chart-body">
+            <div id="chart" class="tv-chart-view"></div>
+            <div id="chartLoading" class="chart-overlay-loader">
+              <div class="pulse-spinner"></div>
+              <span>STREAMING MARKET DEPTH...</span>
+            </div>
+          </div>
+
+          <!-- Bottom Status/Details strip -->
+          <div class="chart-bottom-strip">
+            <div class="status-metric">
+              <span class="metric-dot live"></span>
+              <span class="metric-label">ACTIVE CONTRACTS:</span>
+              <span class="metric-val" id="openPosCount">0</span>
+            </div>
+            <div class="status-metric">
+              <span class="metric-dot green"></span>
+              <span class="metric-label">SMC MITIGATION:</span>
+              <span class="metric-val">UNMITIGATED ONLY</span>
+            </div>
+            <div class="status-metric">
+              <span class="metric-dot purple"></span>
+              <span class="metric-label">RISK FACTOR:</span>
+              <span class="metric-val">1% FIXED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Advanced Terminal logs -->
+      <section class="right-panel">
+        <div class="glass-card terminal-card">
+          <div class="terminal-header">
+            <div class="header-left-title">
+              <span class="terminal-header-icon">💻</span>
+              <h3>LOG STREAM</h3>
+            </div>
+            <div class="live-feed-badge">
+              <span class="live-blink"></span>
+              <span>LIVE FEED</span>
+            </div>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-scanline"></div>
+            <div class="log-stream-view" id="activityLog">
+              <div class="log-line system">Initializing secure connection to Bybit API...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Main Terminal Logic -->
+  <script src="/static/chart.js"></script>
+</body>
+</html>

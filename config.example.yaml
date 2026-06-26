@@ -1,0 +1,80 @@
+# ============================================================
+# SMC Bybit Trading System — Configuration (Template)
+# ============================================================
+# ⚠️ เปลี่ยนชื่อไฟล์นี้เป็น config.yaml แล้วกรอกข้อมูลก่อนใช้งาน
+# ============================================================
+
+bybit:
+  api_key: "YOUR_API_KEY_HERE"
+  api_secret: "YOUR_API_SECRET_HERE"
+  testnet: false                       # false = Mainnet | true = Testnet
+
+# คู่เหรียญที่ต้องการเทรด
+symbols:
+  - "ETHUSDT"
+  - "SOLUSDT"
+  - "HYPEUSDT"
+  - "XRPUSDT"
+
+# Timeframe Settings (Multi-Timeframe Analysis)
+timeframes:
+  htf: "60"       # 1 Hour — ดู Bias หลัก (Market Structure)
+  htf2: "D"       # 1 Day  — ดู Bias ใหญ่สุด
+  ltf: "15"       # 15 Min — หา Entry POI Zone
+  ltf2: "5"       # 5 Min — ยืนยัน Entry (CHoCH confirmation)
+
+# Candles to fetch per request
+data:
+  htf_limit: 300    # จำนวน candles ของ HTF
+  ltf_limit: 800    # จำนวน candles ของ LTF
+
+# Risk Management Settings
+risk:
+  risk_per_trade: 0.01     # 1% ของ Balance ต่อ Trade
+  max_risk_per_day: 0.05   # 5% Daily Loss Limit
+  min_rr_ratio: 1.5        # Minimum Risk:Reward (Net)
+  max_concurrent: 2        # Limit to 2 concurrent trades
+  commission_pct: 0.001    # 0.1% Fee per side
+  min_sl_pct: 0.003        # 0.3% Minimum SL distance
+
+# SMC Strategy Parameters
+strategy:
+  swing_length: 10          # Swing length for HL detection
+  ob_mitigation: false      # true = OB mitigated by close | false = by high/low
+  fvg_join_consecutive: true # รวม FVG ที่ติดกัน
+  poi_min_ob_strength: 30.0  # OB Strength ขั้นต่ำ
+  poi_min_score: 2          # เงื่อนไขขั้นต่ำ
+  discount_premium_threshold: 0.5  # 50% Fibonacci level
+
+# Entry Model Preferences (เปิด/ปิดแต่ละ Model)
+entry_models:
+  basic: true
+  choch: true
+  double_confirmation: true
+  flip: true
+  equilibrium: true
+  chain: true
+
+# Dashboard Settings
+dashboard:
+  host: "0.0.0.0"
+  port: 8080
+  update_interval: 5    # seconds between data refresh
+
+# Telegram Notifications (optional)
+telegram:
+  enabled: false
+  bot_token: "YOUR_TELEGRAM_BOT_TOKEN_HERE"
+  chat_id: "YOUR_TELEGRAM_CHAT_ID_HERE"
+  notify_on:
+    - "signal_found"
+    - "order_opened"
+    - "order_closed"
+    - "daily_summary"
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "logs/bot.log"
+  max_file_size: "10MB"
+  backup_count: 5
